@@ -1,0 +1,16 @@
+services:
+  altoroj:
+    build:
+      context: .
+    image: altoroj:3.2
+    container_name: altoroj
+    # Host port 9999 (8080 is kept free for Burp Suite); container port unchanged
+    ports:
+      - "9999:8080"
+    volumes:
+      # Persists the embedded Derby database across restarts
+      - altoroj-db:/usr/local/tomcat/altoro-db
+    restart: unless-stopped
+
+volumes:
+  altoroj-db:
